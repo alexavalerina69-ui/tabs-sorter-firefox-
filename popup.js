@@ -335,6 +335,7 @@ function updateSelectionToolbar() {
     elements.targetFolder.append(option);
   }
   elements.targetFolder.value = folders.some((folder) => folder.id === current) ? current : "__new__";
+  elements.applySelection.textContent = elements.targetFolder.value === "__new__" ? "Создать папку" : "Добавить";
   const visible = getVisibleTabs();
   const allVisibleSelected = visible.length > 0 && visible.every((tab) => selectedTabIds.has(tab.id));
   elements.selectVisible.textContent = allVisibleSelected ? "Снять выбор" : "Выбрать все";
@@ -866,6 +867,7 @@ function bindEvents() {
     searchQuery = elements.search.value;
     renderTabList();
   });
+  elements.targetFolder.addEventListener("change", () => updateSelectionToolbar());
   elements.selectVisible.addEventListener("click", () => {
     const visible = getVisibleTabs();
     const allSelected = visible.length > 0 && visible.every((tab) => selectedTabIds.has(tab.id));
