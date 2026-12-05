@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Папки вкладок</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h4l2 2h6a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z" />
+          <path d="M3.8 9h16.4" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <h1>Папки вкладок</h1>
+        <p>Сортируйте, не открывая страницы</p>
+      </div>
+      <button class="icon-button" id="refresh-button" type="button" aria-label="Обновить список вкладок" title="Обновить список">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9a7 7 0 0 1 11.7-2L20 9M4 15l2.5 2a7 7 0 0 0 11.7-2"/></svg>
+      </button>
+    </header>
+
+    <nav class="main-nav" aria-label="Разделы расширения">
+      <button class="nav-tab is-active" id="nav-tabs" type="button" aria-selected="true">
+        <span>Вкладки</span><span class="nav-count" id="open-tab-count">0</span>
+      </button>
+      <button class="nav-tab" id="nav-folders" type="button" aria-selected="false">
+        <span>Папки</span><span class="nav-count" id="folder-count">0</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <section class="page" id="tabs-page" aria-labelledby="tabs-heading">
+        <div class="page-heading">
+          <div>
+            <h2 id="tabs-heading">Открытые вкладки</h2>
+            <p id="tabs-summary">Загружаем список…</p>
+          </div>
+          <button class="text-button" id="select-visible-button" type="button">Выбрать все</button>
+        </div>
+
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+          <input id="search-input" type="search" placeholder="Поиск по названию или адресу" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="selection-toolbar" id="selection-toolbar" hidden>
+          <div class="selection-meta"><strong id="selected-count">0</strong><span>выбрано</span></div>
+          <select id="target-folder-select" aria-label="Папка назначения">
+            <option value="__new__">Новая папка…</option>
+          </select>
+          <button class="primary-button compact" id="apply-selection-button" type="button">Собрать</button>
+        </div>
+
+        <section class="suggestions" id="suggestions" aria-labelledby="suggestions-heading" hidden>
+          <div class="section-heading">
+            <div>
+              <h3 id="suggestions-heading">Можно собрать по сайту</h3>
+              <p>Ничего не сгруппируется без вашего нажатия.</p>
+            </div>
+            <span class="sparkle" aria-hidden="true">✦</span>
+          </div>
+          <div class="suggestion-list" id="suggestion-list"></div>
+        </section>
+
+        <div class="list-heading">
+          <h3>Все вкладки</h3>
+          <span id="visible-tab-count" class="muted-count">0</span>
+        </div>
+        <div class="tab-list" id="tab-list" role="list" aria-live="polite"></div>
+      </section>
+
+      <section class="page" id="folders-page" aria-labelledby="folders-heading" hidden>
+        <div class="page-heading">
+          <div>
+            <h2 id="folders-heading">Ваши папки</h2>
+            <p>Группы вкладок браузера и сохранённые ссылки</p>
+          </div>
+          <button class="text-button" id="new-folder-button" type="button">+ Папка</button>
+        </div>
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">↗</span>
+          <span>Папка меняет только группировку. Вкладки остаются открытыми.</span>
+        </div>
+        <div class="folder-list" id="folder-list" role="list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Страницы не открываются при сортировке</span>
+    </footer>
+  </div>
+
+  <dialog class="name-dialog" id="folder-dialog" aria-labelledby="dialog-title">
+    <form id="folder-form">
+      <div class="dialog-kicker">ПАПКА</div>
+      <h2 id="dialog-title">Новая папка</h2>
+      <p id="dialog-description">Выберите понятное название — например, «YouTube».</p>
+      <label class="field-label" id="folder-name-label" for="folder-name-input">Название</label>
+      <input id="folder-name-input" class="name-input" type="text" maxlength="40" required autocomplete="off" spellcheck="false">
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancel-dialog-button" type="button">Отмена</button>
+        <button class="primary-button" id="save-folder-button" type="submit">Создать папку</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Папки вкладок",
+  "version": "1.0.0",
+  "description": "Собирайте открытые вкладки в подписанные группы, не открывая страницы.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "tabGroups"
+  ],
+  "browser_action": {
+    "default_title": "Папки вкладок",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tab-folders@local-extension.invalid",
+      "strict_min_version": "139.0"
+    }
+  }
+}
